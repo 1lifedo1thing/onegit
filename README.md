@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>English</strong> |
-  <a href="README.zh-CN.md">简体中文</a>
+  <a href="docs/readme/README.zh-CN.md">简体中文</a>
 </p>
 
 <p align="center">
@@ -26,12 +26,12 @@
 
 ## Features
 
-- **Unified multi-repo sidebar:** scan a parent directory or add, clone and initialize repositories; pin or drag-to-group projects, assign image or emoji icons, see ahead/behind counts (`↑N ↓M`) and jump with Quick Launch (`⌘P`).
-- **Worktree-centered workflow:** switch worktrees in place without `git checkout`, open the shown worktree in the file manager, terminal or editor, and launch external diff/merge tools or Custom Commands (with Fork JSON import).
-- **Changes & diffs:** switch tree/flat lists and inline/split diffs, ignore whitespace, expand context, jump hunks (`⌘↑`/`⌘↓`), swipe-compare images, edit `.gitignore`, stop tracking, apply patches and commit with subject-length hints, templates, recent messages and drafts.
-- **History, refs & conflicts:** browse the commit graph with ref sorting/hiding/filtering, Quick Find (`⌘F`), history search (`⇧⌘F`), reflog, file history/blame, interactive rebase, Git Bisect and a 3-way merge conflict resolver.
-- **Repository tools:** manage branches, tags, remotes, stashes, submodules, Git Flow, Git LFS, Pull Requests (GitHub, GitLab, Bitbucket, Azure DevOps), Repository Statistics & Benchmark, Repository Settings with issue links and an Activity Log.
-- **Explicit writes & zero polling:** every Git write runs only on user action (except remotes set to auto-fetch when a worktree opens), with no background polling.
+- **Unified multi-repo sidebar:** scan a parent directory or add, clone and initialize repositories, organize them into pinned or dragged groups with icons, see ahead/behind counts and jump with Quick Launch.
+- **Worktree-centered workflow:** switch worktrees in place without `git checkout`, open the active worktree in your file manager, terminal or editor, and run external diff/merge tools or Custom Commands.
+- **Changes & diffs:** review tree or flat file lists with inline, side-by-side or image swipe diffs, stage or discard lines, manage `.gitignore` and patches, and commit with templates and drafts.
+- **History, refs & conflicts:** browse the commit graph with ref filtering, history search, reflog, blame, interactive rebase, Git Bisect and a 3-way conflict resolver.
+- **Repository tools:** manage branches, tags, remotes, stashes, submodules, Git Flow, Git LFS, Pull Requests, Repository Statistics and an Activity Log.
+- **Explicit writes & zero polling:** every Git write runs only on user action (except remotes set to auto-fetch when opening a worktree), with no background polling.
 
 ## Run
 
@@ -71,7 +71,7 @@ Tests are headless and never open windows or native dialogs. The directory, icon
 
 `go tool nsgo build apps/onegit` makes every target [apps/onegit/nsgo.yaml](apps/onegit/nsgo.yaml) lists: macOS for Apple silicon and Intel, Windows and Linux for x64 and Arm64. Installers land in `apps/onegit/dist/releases`: disk images, Windows installers, Debian and Arch packages and AppImages. Windows installers need NSIS (`brew install makensis`).
 
-Read [ARCHITECTURE.md](ARCHITECTURE.md) before changing code, and [AGENTS.md](AGENTS.md) for working rules. User-visible changes are listed in [CHANGELOG.md](CHANGELOG.md).
+Read [ARCHITECTURE.md](ARCHITECTURE.md) before changing code, and [AGENTS.md](AGENTS.md) for working rules. Release history lives on [GitHub Releases](https://github.com/nsgo-dev/nsgo-onegit/releases); unreleased change notes live in [changelog.d/](changelog.d/README.md).
 
 ## License
 
