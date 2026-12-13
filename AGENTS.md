@@ -1,45 +1,40 @@
 # Onegit
 
-Onegit is a worktree-centered macOS app for browsing many Git repositories. Read [ARCHITECTURE.md](ARCHITECTURE.md) in full before coding, then the relevant subjects. Go commands run at the repository root.
+Onegit is a worktree-centered native Git client for working across many Git repositories. Read [ARCHITECTURE.md](ARCHITECTURE.md) in full before coding, then the relevant subjects. Go commands run at the repository root.
 
 ## Principles
 
-- Keep the scope to everyday repository browsing and worktree switching. Do not grow Onegit into a full Git client without a request.
-- The original requirement "no user operation" is still unclear. It may mean no Git writes, no manual refresh or no accounts; do not turn any reading into a constraint.
-- Live status refresh and broader Git operations are not designed yet. Ask before choosing their behavior.
 - Separate confirmed goals, proposals, open questions and implemented behavior. Never claim a feature works without code and verification.
-- NSGo's `ui` is the component library. Prefer its components and shells; add reusable UI capabilities there, not as wrappers or workarounds in Onegit.
-- Use NSGo primitives directly, and read the version-matched source (`go list -m -f '{{.Dir}}' github.com/nsgo-dev/nsgo`) before using them. Components never perform I/O or start processes while they build.
+- Never add background polling or live file watching without asking first.
+- Prefer NSGo's `ui` components and shells; add reusable UI capabilities in NSGo rather than wrapping them in Onegit.
+- Read the version-matched NSGo source (`go list -m -f '{{.Dir}}' github.com/nsgo-dev/nsgo`) before using its primitives. Components never perform I/O or start processes while building.
 - Never delete user work, reset branches or switch a worktree's branch without an explicit user action.
-- Tests use temporary storage and repositories, never the real `~/.onegit/` directory.
-- Write code comments and all documentation in English. Only `README.zh-CN.md` is Chinese; UI strings and test fixtures are product content.
+- Tests use temporary storage and repositories, never `~/.onegit/`.
 
 ## Working with the user
 
 - Never create sub-Agents or Git worktrees; work directly in the current checkout.
-- NSGo is consumed as the module version in `go.mod`; never copy its code or add a `replace` directive without the user's agreement. Discuss any NSGo change with the user first, then follow that repository's own instructions.
-- Use the NSGo CLI through `go tool nsgo`; never install it globally.
-- Commit only when authorized. Never push, tag or publish without explicit authorization.
-- Commit subjects are Conventional Commits naming the outcome in the product's words, such as `feat: delete refs from their menu`, with no body unless breaking.
-- Never launch the app, `go tool nsgo dev` or anything else that opens windows, native dialogs or the Dock; the user reviews UI natively. Report what you could not verify.
+- Consume NSGo via `go.mod`; never copy its code or add a `replace` directive without agreement. Discuss any NSGo change first, then follow that repository's instructions.
+- Run the NSGo CLI via `go tool nsgo`; never install it globally.
+- Commit only when authorized; never push, tag or publish without authorization. Publishing a named version covers its release commit, tag and pushes; preparing a release or editing docs does not.
+- Use Conventional Commits naming the outcome in the product's words, such as `feat: delete refs from their menu`, with no body unless breaking.
+- Never launch the app, `go tool nsgo dev` or anything opening windows, dialogs or the Dock; the user reviews UI natively. Report what you could not verify.
 
 ## Verification
 
-- While iterating, run `gofmt -l .` and `GOWORK=off go test` only for the affected packages, narrowed with `-run` where it helps.
-- Before handing off, run the commands in [README Development](README.md#development) once, skipping `go tool nsgo build` unless packaging changed, and `git diff --check`. Do not rerun them when nothing changed since they passed.
-- Test UI headlessly with `nsgotest` in a desktop environment, and inject native pickers and other platform calls so tests never open them.
-- Add tests for new behavior and fixed bugs, extending an existing test where one fits; not for styling, copy, layout tweaks or behavior-preserving refactors.
+- While iterating, run `gofmt -l .` and `GOWORK=off go test` only for affected packages, narrowed with `-run` where helpful.
+- Before handing off, run the commands in [README Development](README.md#development) once (skip `go tool nsgo build` unless packaging changed) and `git diff --check`; skip reruns when nothing changed.
+- Test UI headlessly with `nsgotest` in a desktop environment, injecting native pickers and platform calls so tests never open them.
+- Add tests for new behavior and bug fixes, extending existing tests where they fit; skip tests for styling, copy, layout tweaks or behavior-preserving refactors.
 
 ## Documentation
 
-- Update a document only when a fact its reader needs changes. README is onboarding, ARCHITECTURE.md is boundaries, CHANGELOG.md is release notes.
+- Update a document only when a fact its reader needs changes, and repair documents you touch instead of only appending.
 - Avoid secondary labels and descriptions that restate a heading or value; let the layout explain.
-- Budgets: AGENTS.md 4 KiB, READMEs 8 KiB, ARCHITECTURE 12 KiB, subjects 16 KiB.
-- CHANGELOG.md records what a user notices or must do: one short clause per outcome, in the product's words, with references such as `(#12 by @alice)`.
-- Order as `Breaking:`, Add, other, Fix; merge related entries instead of task histories. Omit refactors, tests, styling, copy tweaks, unreleased fixes and internal work.
-- When you edit a document, trim stale or duplicated text.
-- Keep READMEs equivalent with reciprocal language links; update both together.
-- Keep paragraphs to four sentences and list items to two lines; use lists and tables.
-- Document only working commands.
-- `CLAUDE.md` is a relative symlink to `AGENTS.md`; edit `AGENTS.md`.
+- Write only what code and comments cannot show: purpose, boundaries and reasons, not names, fields, defaults or step-by-step behavior.
+- Keep documents within budget (`AGENTS.md` 4 KiB, READMEs 16 KiB, `ARCHITECTURE.md` 12 KiB, subjects 16 KiB); check size after editing and trim when over.
+- Record user-visible outcomes as one-clause bullets with author credits (such as `(#12 by @alice)`) in kebab-case fragments under `changelog.d/` using Keep a Changelog `###` headings, never directly in `CHANGELOG.md`.
+- At release time, integrate `changelog.d/` into `CHANGELOG.md` and remove the published section once its GitHub Release is live.
+- Never add roadmap files; track planned work and gaps in GitHub Issues.
+- Keep `README.md` at the root and translations under `docs/readme/` (including `docs/readme/README.zh-CN.md`) equivalent; all other docs and code comments are English (UI strings and test fixtures follow product content).
 - Keep documentation on the code branch and reconcile it during merges.
